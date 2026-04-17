@@ -1,0 +1,25 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Rafeeq Smart Wheelchair — Raspberry Pi 5 (Linux ARM64) runtime requirements
+# ─────────────────────────────────────────────────────────────────────────────
+# Install with:
+#   pip install -r requirements.txt
+#
+# Before running main.py, download the real whisper.cpp GGML model:
+#   bash whisper.cpp/models/download-ggml-model.sh base
+#   (use 'tiny' instead of 'base' for faster inference at the cost of accuracy)
+# ─────────────────────────────────────────────────────────────────────────────
+
+numpy>=1.21.0
+pyaudio>=0.2.14
+librosa>=0.10.0
+soundfile>=0.12.1           # required by librosa for audio file I/O
+
+# whisper.cpp Python bindings — compiles the C++ library from source at install.
+# Requires cmake and a C++ compiler:
+#   sudo apt install cmake build-essential
+pywhispercpp>=1.2.0
+
+# Lightweight TFLite runtime for ARM (Layer 1 KWS + Layer 3 intent classifier).
+# If the PyPI wheel fails on your Pi OS version, use the Coral/Google wheel:
+#   pip install https://github.com/google-coral/pycoral/releases/download/v2.0.0/tflite_runtime-2.5.0.post1-cp39-cp39-linux_aarch64.whl
+#tflite-runtime>=2.14.0
